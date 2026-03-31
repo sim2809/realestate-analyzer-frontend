@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { MapContainer, TileLayer, GeoJSON } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
+import { apiUrl } from "./api";
 import yerevanDistricts from "./yerevanDistricts";
 
 function BarChart({ items, labelKey, valueKey, suffix }) {
@@ -52,7 +53,7 @@ export default function Analytics() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("/api/analytics")
+    fetch(apiUrl("/api/analytics"))
       .then((r) => r.json())
       .then((d) => {
         setData(d);
@@ -63,7 +64,7 @@ export default function Analytics() {
   const loadDistrict = useCallback((name) => {
     setSelected(name);
     setDetail(null);
-    fetch("/api/analytics?district=" + encodeURIComponent(name))
+    fetch(apiUrl("/api/analytics?district=" + encodeURIComponent(name)))
       .then((r) => r.json())
       .then((d) => setDetail(d.detail));
   }, []);

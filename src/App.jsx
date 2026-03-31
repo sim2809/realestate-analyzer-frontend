@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import "./App.css";
+import { apiUrl } from "./api";
 import Analytics from "./Analytics";
 
 function formatPrice(price, currency) {
@@ -279,8 +280,8 @@ function App() {
 
       try {
         const [searchRes, statsRes] = await Promise.all([
-          fetch("/api/search?" + params),
-          fetch("/api/stats?" + params),
+          fetch(apiUrl("/api/search?" + params)),
+          fetch(apiUrl("/api/stats?" + params)),
         ]);
         setResults(await searchRes.json());
         setStats(await statsRes.json());
@@ -300,7 +301,7 @@ function App() {
 
   const handleSelectListing = async (listing) => {
     try {
-      const res = await fetch("/api/listing/" + listing.id);
+      const res = await fetch(apiUrl("/api/listing/" + listing.id));
       const full = await res.json();
       setSelectedListing(full);
     } catch {
@@ -314,7 +315,7 @@ function App() {
     setAiLoading(true);
     setAiResult(null);
     try {
-      const res = await fetch("/api/ask", {
+      const res = await fetch(apiUrl("/api/ask"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ question: aiQuestion }),
